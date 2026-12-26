@@ -35,3 +35,12 @@ space-glass start
 ```bash
 ./build.sh
 ```
+
+## Quick install
+
+```bash
+wget https://github.com/nikhilmb002/ubuntu-desktop-styles/releases/download/space-glass-v1.0.0/space-glass_1.0.0_all.deb
+sudo apt install ./space-glass_1.0.0_all.deb
+space-glass setup
+space-glass start
+```
