@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+[ "$(id -u)" = 0 ] && { echo "Run without sudo."; exit 1; }
+D="$HOME/.config/space-glass"
+A="$HOME/.config/autostart/space-glass.desktop"
+case "$1" in
+  setup)
+    NET=$(ip route | awk '/^default/{print $5; exit}')
+    [ -z "$NET" ] && NET=$(ls /sys/class/net | grep -m1 '^wl' || echo wlan0)
+    BAT=$(ls /sys/class/power_supply | grep -m1 '^BAT' || echo BAT0)
+    mkdir -p "$D" "$HOME/.config/autostart"
+    cp /usr/share/space-glass/* "$D/"
+    sed -i "s|__DIR__|$D|g; s|__NET__|$NET|g; s|__BAT__|$BAT|g" "$D"/*.conf "$D"/*.lua
+    printf '[Desktop Entry]\nType=Application\nName=Space Glass\nExec=sh -c "sh %s/start.sh 30 > %s/log.txt 2>&1"\n' "$D" "$D" > "$A"
+    echo "Installed. Run: space-glass start"
+    fc-list | grep -qi doto || echo "Note: install the Doto font for the dotted style." ;;
+  start) setsid sh "$D/start.sh" >"$D/log.txt" 2>&1 & ;;
+  stop) pkill -f 'conky.*space-glass' || true ;;
+  remove) pkill -f 'conky.*space-glass' || true; rm -rf "$D" "$A"; echo "Removed." ;;
+  *) echo "Usage: space-glass setup|start|stop|remove" ;;
+esac

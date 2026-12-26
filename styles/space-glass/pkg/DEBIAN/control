@@ -1,0 +1,9 @@
+Package: space-glass
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: conky-all, curl, iproute2, network-manager, procps, fontconfig
+Maintainer: Nandana M B <nandana@users.noreply.github.com>
+Description: Minimal Conky desktop widgets for Ubuntu
+ Clock, weather, system rings and network panel on both sides of the screen.
